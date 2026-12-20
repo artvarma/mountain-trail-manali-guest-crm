@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mountain Trail Manali | Guest Enquiry</title>
+<meta name="description" content="Enquire directly with Mountain Trail Manali for your Himalayan stay.">
+<style>
+:root{--pine:#183b32;--deep:#102820;--cream:#f5f2e9;--gold:#d2a45f;--ink:#1d2923;--muted:#66736c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.wrap{width:min(1060px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid #e9ece8;position:sticky;top:0;z-index:3}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:.08em;color:var(--pine)}.logo small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted)}
+.btn{display:inline-block;border:0;border-radius:5px;background:var(--gold);color:#16271e;padding:13px 18px;font-weight:800;cursor:pointer}
+.hero{background:linear-gradient(90deg,rgba(8,27,22,.84),rgba(8,27,22,.2)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:440px;display:flex;align-items:center;color:white}
+.hero-copy{max-width:650px;padding:68px 0}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:#efd29c;font-weight:800}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.04;margin:15px 0}.hero p{font-size:18px;max-width:540px;color:#f0f2ed}
+main{padding:54px 0 70px}.intro{text-align:center;max-width:680px;margin:0 auto 32px}.kicker{color:#a87937;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h2{font-size:clamp(27px,4vw,38px);color:var(--pine);margin:9px 0 10px}.intro p{color:var(--muted);margin:0}
+.panel{max-width:760px;margin:auto;background:var(--cream);padding:28px;border-radius:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-size:13px;font-weight:800;margin:0 0 6px;color:var(--pine)}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d4dbd5;border-radius:6px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}.help{font-size:12px;color:var(--muted);margin:13px 0}
+.status{display:none;padding:12px;border-radius:6px;margin-top:12px;font-size:14px}.status.show{display:block}.ok{background:#e3f2e8;color:#1e5a35}.err{background:#fbe8e5;color:#8a2d21}
+footer{background:var(--deep);color:#e0e9e3;padding:24px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:20px}.hero{min-height:410px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><div class="logo">MOUNTAIN TRAIL<small>MANALI · HIMACHAL PRADESH</small></div><a class="btn" href="#enquiry">ENQUIRE NOW</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Your Himalayan stay begins here</div><h1>Make room for the mountains.</h1><p>Tell us your travel dates and stay preferences. Our team will check availability and contact you directly.</p><a class="btn" href="#enquiry">CHECK ROOM AVAILABILITY</a></div></div></section>
+<main id="enquiry"><div class="wrap"><div class="intro"><div class="kicker">Direct guest enquiry</div><h2>Plan your stay at Mountain Trail Manali</h2><p>Share a few details. Your enquiry will be saved to our booking sheet and sent to our team on WhatsApp.</p></div>
+<form class="panel" id="guestForm">
+<div class="grid">
+<div class="field"><label for="name">Guest name *</label><input id="name" name="name" required maxlength="100" placeholder="Your full name"></div>
+<div class="field"><label for="mobile">Guest mobile number *</label><input id="mobile" name="mobile" required maxlength="20" inputmode="tel" placeholder="Your contact number"></div>
+<div class="field"><label for="checkin">Check-in date *</label><input id="checkin" name="checkin" type="date" required></div>
+<div class="field"><label for="checkout">Check-out date *</label><input id="checkout" name="checkout" type="date" required></div>
+<div class="field"><label for="adults">Adults</label><select id="adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+<div class="field"><label for="children">Children</label><select id="children" name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+<div class="field"><label for="room">Room preference</label><select id="room" name="room"><option>Deluxe Room</option><option>Super Deluxe Forest View</option><option>Super Deluxe Mountain View</option><option>Family Cottage</option><option>Suite Room with View</option><option>Jacuzzi Suite with Mountain View</option><option>Not sure - please suggest</option></select></div>
+<div class="field"><label for="meal">Meal plan</label><select id="meal" name="meal"><option>Not decided</option><option>EP - Room only</option><option>CP - Breakfast</option><option>MAP - Breakfast & Dinner</option><option>AP - All meals</option></select></div>
+<div class="field full"><label for="message">Additional request (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="Arrival time, special request, or anything we should know"></textarea></div>
+<!-- Honeypot field: leave blank -->
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="full"><button class="btn" id="submitBtn" type="submit" style="width:100%">SUBMIT ENQUIRY & OPEN WHATSAPP</button><p class="help">Submitting sends your enquiry to the hotel’s booking sheet. WhatsApp opens so you can message our team. This is an enquiry, not a confirmed reservation.</p><div id="status" class="status" role="status"></div></div>
+</div></form></div></main>
+<footer><div class="wrap foot"><div><strong>MOUNTAIN TRAIL MANALI</strong><br>Hadimba Temple Road, Siyal, Manali, Himachal Pradesh</div><div>Booking WhatsApp: <a style="color:#fff" href="https://wa.me/918091458091">+91 80914 58091</a></div><div>© <span id="year"></span> Mountain Trail Manali</div></div></footer>
+<script>
+/* SETUP: Paste your deployed Google Apps Script Web App URL between the quotes below. */
+const GOOGLE_SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const HOTEL_WHATSAPP = "918091458091";
+const form=document.getElementById('guestForm'), statusBox=document.getElementById('status'), submitBtn=document.getElementById('submitBtn');
+document.getElementById('year').textContent=new Date().getFullYear();
+const today=new Date(); const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('checkin').min=localToday; document.getElementById('checkout').min=localToday;
+document.getElementById('checkin').addEventListener('change',e=>{document.getElementById('checkout').min=e.target.value;});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const data={name:v('name'),mobile:v('mobile'),checkin:v('checkin'),checkout:v('checkout'),adults:v('adults'),children:v('children'),room:v('room'),meal:v('meal'),message:v('message'),website:v('website'),source:'Mountain Trail Manali Website'};
+ if(!data.name||!data.mobile||!data.checkin||!data.checkout){show('Please complete all required fields.','err');return;}
+ if(new Date(data.checkout)<=new Date(data.checkin)){show('Check-out date must be after check-in date.','err');return;}
+ if(data.website){return;}
+ const msg=`Hello Mountain Trail Manali, I have submitted a room enquiry.%0AName: ${encodeURIComponent(data.name)}%0AMobile: ${encodeURIComponent(data.mobile)}%0ACheck-in: ${data.checkin}%0ACheck-out: ${data.checkout}%0AGuests: ${data.adults} adults, ${data.children} children%0ARoom: ${encodeURIComponent(data.room)}%0AMeal plan: ${encodeURIComponent(data.meal)}%0ARequest: ${encodeURIComponent(data.message)}`;
+ const waUrl=`https://wa.me/${HOTEL_WHATSAPP}?text=${msg}`;
+ submitBtn.disabled=true;submitBtn.textContent='SAVING ENQUIRY…';
+ try{
+   if(GOOGLE_SHEETS_WEB_APP_URL.startsWith('https://script.google.com/')){
+     await fetch(GOOGLE_SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+     show('Enquiry sent for saving. WhatsApp is opening now. If it does not open, tap the WhatsApp link in the footer.','ok');
+   }else{
+     show('WhatsApp is opening. Google Sheets backup is not connected yet — complete the setup in README.txt to enable automatic backup.','err');
+   }
+   window.open(waUrl,'_blank','noopener');
+   form.reset();
+ }catch(err){
+   show('Could not send the online backup. Please contact us on WhatsApp directly.','err');
+   window.open(waUrl,'_blank','noopener');
+ }finally{submitBtn.disabled=false;submitBtn.textContent='SUBMIT ENQUIRY & OPEN WHATSAPP';}
+});
+function show(message,type){statusBox.textContent=message;statusBox.className='status show '+type;}
+</script>
+</body></html>
