@@ -10,9 +10,9 @@
 .wrap{width:min(1060px,calc(100% - 36px));margin:auto}
 header{background:#fff;border-bottom:1px solid #e9ece8;position:sticky;top:0;z-index:3}
 nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:900;letter-spacing:.08em;color:var(--midnight)}.logo small{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted)}
-.btn{display:inline-block;border:0;border-radius:5px;background:var(--sky);color:#16271e;padding:13px 18px;font-weight:800;cursor:pointer}
-.hero{background:linear-gradient(90deg,rgba(8,27,22,.84),rgba(8,27,22,.2)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:440px;display:flex;align-items:center;color:white}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;color:var(--midnight);font-size:16px}.logo span{display:block}.logo small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.btn{display:inline-block;border:0;border-radius:7px;background:var(--sky);color:#fff;padding:13px 18px;font-weight:700;cursor:pointer;box-shadow:0 5px 14px #4d86f733}
+.hero{background:linear-gradient(90deg,rgba(17,29,67,.90),rgba(17,29,67,.25)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:440px;display:flex;align-items:center;color:white}
 .hero-copy{max-width:650px;padding:68px 0}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:#ffb52e;font-weight:800}
 h1{font-size:clamp(38px,6vw,66px);line-height:1.04;margin:15px 0}.hero p{font-size:18px;max-width:540px;color:#f0f2ed}
 main{padding:54px 0 70px}.intro{text-align:center;max-width:680px;margin:0 auto 32px}.kicker{color:#ffb52e;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
@@ -45,7 +45,7 @@ footer{background:var(--midnight);color:#e0e9e3;padding:24px 0;font-size:13px}.f
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="full"><button class="btn" id="submitBtn" type="submit" style="width:100%">SUBMIT ENQUIRY & OPEN WHATSAPP</button><p class="help">Submitting sends your enquiry to the hotel’s booking sheet. WhatsApp opens so you can message our team. This is an enquiry, not a confirmed reservation.</p><div id="status" class="status" role="status"></div></div>
 </div></form></div></main>
-<footer><div class="wrap foot"><div><strong>MOUNTAIN TRAIL MANALI</strong><br>Hadimba Temple Road, Siyal, Manali, Himachal Pradesh</div><div>Booking WhatsApp: <a style="color:#fff" href="https://wa.me/919816003738">+91 98160 03738</a><br><a style="color:#e0e9e3" href="https://script.google.com/macros/s/AKfycbxMP0e4RvRq4j8REWxL4-pR9FiMIQqLlcebPNe2Avq20YLQNco1CEZMyLY5QSQdSDcl/exec" rel="noopener">Hotel Staff Login</a></div><div>© <span id="year"></span> Mountain Trail Manali</div></div></footer>
+<footer><div class="wrap foot"><div><strong>MOUNTAIN TRAIL MANALI</strong><br>Hadimba Temple Road, Siyal, Manali, Himachal Pradesh</div><div>Booking WhatsApp: <a style="color:#fff" href="https://wa.me/919816003738">+91 98160 03738</a><br>Guest support for confirmed bookings</div><div>© <span id="year"></span> Mountain Trail Manali</div></div></footer>
 <script>
 /* SETUP: Paste your deployed Google Apps Script Web App URL between the quotes below. */
 const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxMP0e4RvRq4j8REWxL4-pR9FiMIQqLlcebPNe2Avq20YLQNco1CEZMyLY5QSQdSDcl/exec";
