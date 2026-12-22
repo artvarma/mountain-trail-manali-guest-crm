@@ -20,7 +20,7 @@ IN-SHEET ACCESS
 MTM Booking Desk > Open Booking Confirmation & Voucher Page.
 Staff sign in with the private passphrase, search bookings, and generate vouchers.
 Only Confirmed bookings with Advance Received (INR) greater than zero can generate.
-The PDF is downloaded to the staff device; Voucher ID, PDF URL and generated time are written to Guest Enquiries.
+The PDF is saved once in the private Google Drive voucher folder. Its filename begins with the check-in date (YYYY-MM-DD), followed by guest name and voucher ID. Voucher ID, Drive PDF URL and generated time are written to Guest Enquiries. Staff get separate View PDF (new tab) and Download PDF links. Clicking Generate / Open again reuses the existing Drive file and does not create a duplicate.
 
 BRANDING
 Voucher design uses Mountain Trail Manali forest green and warm gold, with a premium typographic wordmark, guest details, stay details, payment summary and contact details. Official logo artwork has not been supplied in this repository, so the wordmark is text-based.
