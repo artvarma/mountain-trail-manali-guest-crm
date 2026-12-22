@@ -86,7 +86,10 @@ function staffListBookings(token) {
       room:String(v[m['Room Preference']-1] || ''),
       status:String(v[m['Lead Status']-1] || ''),
       advance:String(v[m['Advance Received (INR)']-1] || ''),
-      bookingRef:String(v[m['Booking Ref']-1] || '')
+      bookingRef:String(v[m['Booking Ref']-1] || ''),
+      voucherId:String(v[m['Voucher ID']-1] || ''),
+      voucherUrl:String(v[m['Voucher PDF URL']-1] || ''),
+      voucherGenerated:dateText(v[m['Voucher Generated At']-1])
     });
   }
   return {bookings:bookings};
@@ -105,25 +108,54 @@ function staffGenerateVoucher(token, rowNumber) {
   const advance = toAmount(d['Advance Received (INR)']);
   if (advance <= 0) throw new Error('Enter the verified advance received amount in the Sheet first.');
   if (!d['Guest Name'] || !d['Mobile'] || !d['Check-in'] || !d['Check-out']) throw new Error('Guest name, mobile, check-in and check-out are required.');
+
+  // One-time save: reuse the existing Drive PDF instead of creating duplicates.
+  const existingUrl = String(d['Voucher PDF URL'] || '').trim();
+  if (existingUrl) {
+    const match = existingUrl.match(/[-\\w]{25,}/);
+    const fileId = match ? match[0] : '';
+    const file = fileId ? DriveApp.getFileById(fileId) : null;
+    if (file) {
+      return {
+        voucherId:String(d['Voucher ID'] || file.getName()),
+        fileName:file.getName(),
+        viewUrl:file.getUrl(),
+        downloadUrl:'https://drive.google.com/uc?export=download&id=' + file.getId(),
+        whatsappUrl:makeWhatsappUrl(d),
+        alreadySaved:true
+      };
+    }
+  }
+
   const total = toAmount(d['Quoted Amount (INR)']);
   const balance = Math.max(0,total-advance);
   const voucherId = d['Voucher ID'] || ('MTM-' + Utilities.formatDate(new Date(),Session.getScriptTimeZone(),'yyyyMMdd') + '-' + String(row-1).padStart(4,'0'));
   const html = buildVoucher(d,voucherId,total,advance,balance);
-  const pdf = HtmlService.createHtmlOutput(html).getBlob().getAs(MimeType.PDF).setName(voucherId + '_Mountain_Trail_Manali.pdf');
+  const pdf = HtmlService.createHtmlOutput(html).getBlob().getAs(MimeType.PDF);
+  const checkin = d['Check-in'] instanceof Date
+    ? Utilities.formatDate(d['Check-in'],Session.getScriptTimeZone(),'yyyy-MM-dd')
+    : String(d['Check-in']).replace(/[^0-9-]/g,'').slice(0,10);
+  const guestSlug = String(d['Guest Name']).replace(/[^a-zA-Z0-9 -]/g,'').trim().replace(/\\s+/g,'-').slice(0,35) || 'Guest';
+  pdf.setName(checkin + '_' + guestSlug + '_' + voucherId + '.pdf');
   const folders = DriveApp.getFoldersByName(FOLDER_NAME);
   const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
   const file = folder.createFile(pdf);
   sh.getRange(row,m['Voucher ID']).setValue(voucherId);
   sh.getRange(row,m['Voucher PDF URL']).setValue(file.getUrl());
   sh.getRange(row,m['Voucher Generated At']).setValue(new Date());
-  let phone = String(d['Mobile']).replace(/[^0-9]/g,'');
-  if (phone.length === 10) phone = '91' + phone;
   return {
     voucherId:voucherId,
-    fileName:pdf.getName(),
-    pdfBase64:Utilities.base64Encode(pdf.getBytes()),
-    whatsappUrl:'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hello ' + d['Guest Name'] + ', your Mountain Trail Manali room booking is confirmed. Your voucher is attached.')
+    fileName:file.getName(),
+    viewUrl:file.getUrl(),
+    downloadUrl:'https://drive.google.com/uc?export=download&id=' + file.getId(),
+    whatsappUrl:makeWhatsappUrl(d),
+    alreadySaved:false
   };
+}
+function makeWhatsappUrl(d) {
+  let phone = String(d['Mobile']).replace(/[^0-9]/g,'');
+  if (phone.length === 10) phone = '91' + phone;
+  return 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hello ' + d['Guest Name'] + ', your Mountain Trail Manali room booking is confirmed. Your voucher is ready.');
 }
 function checkStaff(token) {
   if (!token || CacheService.getScriptCache().get('MTM_STAFF_' + token) !== '1') throw new Error('Staff session expired. Please sign in again.');
@@ -140,7 +172,7 @@ function ensureHeaders(sh) {
     });
   }
   sh.setFrozenRows(1);
-  sh.getRange(1,1,1,sh.getLastColumn()).setFontWeight('bold').setBackground('#173b32').setFontColor('#ffffff');
+  sh.getRange(1,1,1,sh.getLastColumn()).setFontWeight('bold').setBackground('#111d43').setFontColor('#ffffff');
 }
 function headerMap(sh) {
   const cells = sh.getRange(1,1,1,sh.getLastColumn()).getValues()[0];
