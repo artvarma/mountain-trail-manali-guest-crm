@@ -1,84 +1,36 @@
-MOUNTAIN TRAIL MANALI — FINAL GUEST WEBSITE + TEAM LEAD CRM
-Setup guide for GitHub + Google Sheets + Google Apps Script
+MOUNTAIN TRAIL MANALI — GUEST WEBSITE + TEAM CRM + VOUCHER
 
-ACCOUNT CHECK
-- GitHub connection is available for account artvarma.
-- The connected GitHub account currently has no repositories visible to this connection.
-- Create the first repository manually in GitHub (steps below). After it exists, the connected GitHub tools can manage files.
-- Google Apps Script must be deployed by you while signed in to the hotel's Google account. ChatGPT cannot approve Google's account permissions or deploy into your private Google account.
+FIXED SCRIPT:
+Use google-apps-script.gs in this repository. It fixes the previous invalid regular expression by checking the first character directly (no problematic character-class hyphen).
 
-A. CREATE THE PRIVATE TEAM CRM + PUBLIC FORM BACKEND
-1. Sign in to the hotel's Google account.
-2. Open https://sheets.new
-3. Name the sheet: Mountain Trail Manali — Guest Enquiries
-4. Click Share and add only hotel staff Google email addresses as Editors. Do NOT make the Sheet public.
-5. In the Sheet choose Extensions > Apps Script.
-6. Replace the editor contents with all code from google-apps-script.gs and Save.
-7. Click Deploy > New deployment > gear icon > Web app.
-8. Description: Mountain Trail guest enquiry form.
-9. Execute as: Me.
-10. Who has access: Anyone. This allows website guests to submit without signing in. The spreadsheet remains private.
-11. Click Deploy and complete Google's authorisation.
-12. Copy the Web app URL ending in /exec.
+INSTALL IN GOOGLE APPS SCRIPT:
+1. Open the private Google Sheet: Mountain Trail Manali — Guest Enquiries.
+2. Extensions > Apps Script.
+3. Keep one script file only. Open Code.gs, press Ctrl+A, paste the complete contents of google-apps-script.gs from this repository, then Save.
+4. If another file such as "MTM WEB GUEST.gs" contains old duplicate doPost/helper functions, delete that file using its three-dot menu > Delete. The new Code.gs already contains the website doPost receiver and voucher functions.
+5. Deploy > Manage deployments > edit the existing Web App deployment (pencil) > Version: New version > Deploy.
+6. Keep Execute as: Me and Who has access: Anyone. Approve permissions.
+7. Return to the Google Sheet and refresh. The MTM Booking Tools menu should appear.
 
-B. CONNECT THE WEB FORM
-1. Open index.html in Notepad or VS Code.
-2. Find:
-   const GOOGLE_SHEETS_WEB_APP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-3. Replace the text inside the quotes with the /exec URL from Apps Script.
-4. Save index.html.
-5. Do not share the Apps Script /exec URL separately in public posts. It is embedded in the website to receive enquiries.
+GUEST ENQUIRY:
+The existing website sends enquiries to the doPost function. It adds each enquiry to the Guest Enquiries sheet as New Lead.
 
-C. CREATE THE GITHUB REPOSITORY
-1. Open https://github.com/new and sign in as artvarma.
-2. Repository name: mountain-trail-manali-guest-crm
-3. Choose Public (GitHub Pages on GitHub Free normally requires a public repository).
-4. Leave "Add a README", .gitignore and licence unchecked so the repository is empty.
-5. Click Create repository.
-6. On the empty repository page choose "uploading an existing file".
-7. Upload index.html and (optionally) google-apps-script.gs and README.txt.
-   Better security: do NOT upload google-apps-script.gs if you prefer to keep backend implementation private; the public website only needs index.html. Never upload guest data, sheet IDs, passwords, tokens or private guest records.
-8. Commit changes.
+VOUCHER:
+1. Staff verifies room availability and advance payment.
+2. Enter Quoted Amount (INR) and Advance Received (INR).
+3. Set Lead Status exactly to Confirmed.
+4. Select any cell in that guest's row.
+5. Click MTM Booking Tools > Generate voucher for selected booking.
+6. The PDF is saved in the private Google Drive folder "Mountain Trail Manali - Guest Confirmation Vouchers"; Voucher ID, Voucher PDF URL and Voucher Generated At are recorded in the row.
+7. Open/download the PDF, then attach it manually in WhatsApp and send.
 
-D. PUBLISH WITH GITHUB PAGES
-1. In the repository open Settings > Pages.
-2. Under Build and deployment, choose Deploy from a branch.
-3. Branch: main. Folder: /(root).
-4. Click Save.
-5. Wait for GitHub Pages to publish. The expected address is:
-   https://artvarma.github.io/mountain-trail-manali-guest-crm/
-   Confirm this exact URL in the Pages section; do not promote it until GitHub shows the site is published.
+VOUCHER SAFETY:
+Voucher generation is blocked unless Lead Status is Confirmed and Advance Received (INR) is greater than zero.
 
-E. TEST END TO END
-1. Open the published website link.
-2. Submit a test enquiry using your own test details.
-3. Check the private Google Sheet. A new row should appear in "Guest Enquiries".
-4. Check that WhatsApp opens to +91 80914 58091 with the enquiry text.
-5. Delete the test row if you do not want it retained.
+WHATSAPP:
+A wa.me link cannot automatically attach a PDF. Staff must download the voucher, attach it in WhatsApp and press Send.
 
-HOW HOTEL STAFF USE THE SHEET
-Everyone uses the same private Google Sheet link.
-- Lead Status: New Lead → Contacted → Follow-up → Quote Sent → Awaiting Advance → Confirmed / Lost / Cancelled.
-- Assigned To: staff member responsible.
-- Quoted Amount and Advance Received: update after guest communication/payment.
-- Follow-up Date: next call/message date.
-- Booking Ref: add after availability and payment are verified.
-- Team Notes: record short call notes and guest needs.
+PRIVACY:
+Keep the Google Sheet and Drive voucher folder private. Share only with authorised hotel staff. Test with a dummy booking before sending real vouchers.
 
-DAILY TEAM ROUTINE
-1. Filter for New Lead, Follow-up, Quote Sent and Awaiting Advance.
-2. Assign each lead to a staff member.
-3. Contact guest and send a quote.
-4. Set the next follow-up date.
-5. Confirm only after room availability and payment are verified.
-6. Review open leads and overdue follow-ups at end of day.
-
-IMPORTANT
-- The HTML uses a no-cors POST to Apps Script. Browsers do not expose a confirmation response to the page; test the actual Google Sheet to verify each enquiry was saved.
-- The form opens WhatsApp, but the guest must press Send in WhatsApp. Opening WhatsApp is not proof of a sent message.
-- Apps Script's public web app endpoint can receive spam. This is a basic MVP; add CAPTCHA/rate limits before large paid campaigns.
-- Keep the Google Sheet private. Share it only with authorised staff.
-- The Google Sheet is the central record. Make regular separate copies in Drive for an independent backup.
-- Replace the sample hero photo with approved actual hotel photography before major promotion.
-- Confirm address, facilities, room categories, meal plans and booking policies before public launch.
-- Exact room count is intentionally omitted because the previously supplied total (35) and category sum (36) conflict.
+The voucher is a room booking confirmation, not a tax invoice or payment receipt. Check-in 11:00 AM, check-out 10:00 AM and the hotel address are included from earlier hotel details; verify before sending.
