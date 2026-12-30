@@ -1,104 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111d43">
-<title>Mountain Trail Manali | Guest Enquiry</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="description" content="Enquire directly with Mountain Trail Manali for your Himalayan stay.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150c3a">
+<title>Mountain Trail Manali | Stay, Dine & Explore</title>
+<meta name="description" content="Explore Mountain Trail Manali, view our guest photo gallery and order from our in-house food menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--midnight:#111d43;--frost:#f2f5ff;--sky:#4d86f7;--saffron:#ffb52e;--cloud:#cbd8f0;--ink:#1d2923;--muted:#66736c}
-*{box-sizing:border-box}body{margin:0;font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
-.wrap{width:min(1060px,calc(100% - 36px));margin:auto}
-header{background:#fff;border-bottom:1px solid #e9ece8;position:sticky;top:0;z-index:3}
-nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;color:var(--midnight);font-size:16px}.logo span{display:block}.logo small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted)}
-.btn{display:inline-block;border:0;border-radius:7px;background:var(--sky);color:#fff;padding:13px 18px;font-weight:700;cursor:pointer;box-shadow:0 5px 14px #4d86f733}
-.hero{background:linear-gradient(90deg,rgba(17,29,67,.90),rgba(17,29,67,.25)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:440px;display:flex;align-items:center;color:white}
-.hero-copy{max-width:650px;padding:68px 0}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:#ffb52e;font-weight:800}
-h1{font-size:clamp(38px,6vw,66px);line-height:1.04;margin:15px 0}.hero p{font-size:18px;max-width:540px;color:#f0f2ed}
-main{padding:54px 0 70px}.intro{text-align:center;max-width:680px;margin:0 auto 32px}.kicker{color:#ffb52e;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-h2{font-size:clamp(27px,4vw,38px);color:var(--midnight);margin:9px 0 10px}.intro p{color:var(--muted);margin:0}
-.panel{max-width:760px;margin:auto;background:var(--frost);padding:28px;border-radius:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-size:13px;font-weight:800;margin:0 0 6px;color:var(--midnight)}
-input,select,textarea{width:100%;padding:13px;border:1px solid #cbd8f0;border-radius:6px;background:#fff;font:inherit;color:var(--ink)}
-textarea{min-height:78px;resize:vertical}.full{grid-column:1/-1}.help{font-size:12px;color:var(--muted);margin:13px 0}
-.status{display:none;padding:12px;border-radius:6px;margin-top:12px;font-size:14px}.status.show{display:block}.ok{background:#e3f2e8;color:#1e5a35}.err{background:#fbe8e5;color:#8a2d21}
-footer{background:var(--midnight);color:#e0e9e3;padding:24px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-button,.btn,input,select,textarea{font-size:16px}
-img,svg{max-width:100%}
-@media(max-width:650px){
- .wrap{width:calc(100% - 28px)}
- nav{min-height:66px;height:auto;padding:10px 0;flex-wrap:wrap}
- .logo{font-size:14px;letter-spacing:.04em}.logo small{font-size:8px}
- .btn{padding:12px 14px}
- .hero{min-height:390px;background-position:center}
- .hero-copy{padding:52px 0}
- h1{font-size:clamp(34px,10vw,48px)}
- .hero p{font-size:16px}
- #guest-gallery{padding:38px 0!important}
- #guest-gallery .wrap>div:last-child{grid-template-columns:1fr!important}
- #guest-gallery .wrap>div:last-child>div{padding:20px!important}
- main{padding:38px 0 48px}
- .grid{grid-template-columns:1fr;gap:12px}.full{grid-column:auto}
- .panel{padding:18px}
- input,select,textarea{min-height:46px;font-size:16px}
- .foot{flex-direction:column;gap:16px}
-}
-@media(max-width:360px){.logo{font-size:12px}.logo svg{width:30px}.btn{padding:11px 12px;font-size:14px}}
+:root{--indigo:#150c3a;--cream:#f9f1e8;--orange:#ff751f;--brown:#422b1c;--paper:#fffaf5;--line:#e8dccc;--muted:#75675d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--brown);font-family:'DM Sans',Arial,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 34px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(249,241,232,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--indigo);font-weight:800;letter-spacing:.07em;font-size:15px}
+.brandmark{width:42px;height:42px;border:2px solid var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--orange);font-family:Georgia,serif;font-size:23px}
+.brand small{display:block;font-size:10px;letter-spacing:.13em;color:var(--muted);font-weight:600}
+.navlinks{display:flex;gap:18px;align-items:center;font-size:13px;font-weight:700}.navlinks a{text-decoration:none}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--orange);color:#fff;text-decoration:none;border:0;border-radius:7px;padding:13px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.btn.dark{background:var(--indigo)}.btn.outline{background:transparent;border:1px solid var(--indigo);color:var(--indigo)}
+.hero{min-height:440px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(21,12,58,.88),rgba(21,12,58,.26)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-copy{max-width:690px;padding:70px 0}.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.18em;color:var(--orange);font-size:11px;font-weight:800}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(39px,6vw,68px);line-height:1.06;margin:14px 0}h2{font-size:clamp(29px,4vw,42px);color:var(--indigo);margin:8px 0 12px}h3{color:var(--indigo);font-size:22px;margin:0 0 8px}
+.hero p{font-size:18px;max-width:570px;color:#fff7ef}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+section{padding:58px 0}.intro{text-align:center;max-width:700px;margin:0 auto 30px}.intro p{color:var(--muted);margin:0}
+.gallery{background:#fffaf5}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:780px;margin:auto}.card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:24px;text-align:center}.card p{color:var(--muted);font-size:14px}
+.menu-section{background:var(--cream)}.menu-tools{display:flex;gap:10px;max-width:850px;margin:0 auto 20px;flex-wrap:wrap}.menu-tools input,.menu-tools select{flex:1;min-width:180px}
+input,select,textarea{font:inherit;font-size:16px;border:1px solid #d9caba;border-radius:7px;padding:12px;background:#fff;color:var(--brown);width:100%}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:920px;margin:auto}
+.menu-category{background:#fffaf5;border:1px solid var(--line);border-radius:11px;overflow:hidden}.cat-head{background:var(--indigo);color:white;padding:13px 16px;font-weight:800;letter-spacing:.07em;font-size:13px;text-transform:uppercase}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #eee5dc}.menu-item:last-child{border-bottom:0}.item-name{font-size:14px;font-weight:600}.item-price{font-size:14px;font-weight:800;color:var(--indigo);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px;margin-top:5px}.qty button{width:27px;height:27px;border:1px solid var(--line);background:var(--cream);border-radius:5px;color:var(--indigo);font-weight:800;font-size:17px;cursor:pointer}.qty span{min-width:16px;text-align:center;font-size:13px;font-weight:800}
+.order-box{max-width:920px;margin:20px auto 0;background:var(--indigo);color:#fff;border-radius:12px;padding:20px}.order-box h3{color:#fff}.order-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.order-list{font-size:14px;color:#f8eee4;margin:12px 0}.order-list:empty:after{content:'Your selected items will appear here.';color:#d5cbdc}.totals{border-top:1px solid #574c76;padding-top:12px;display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;font-weight:700}.order-box .btn{background:var(--orange)}
+.note{max-width:920px;margin:14px auto 0;color:var(--muted);font-size:12px;text-align:center}
+.contact{background:#fffaf5}.contact-panel{max-width:780px;margin:auto;background:var(--cream);border:1px solid var(--line);padding:24px;border-radius:12px;text-align:center}.contact-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+footer{background:var(--indigo);color:#f9f1e8;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px}.partner{color:#ffb36f;font-size:12px;margin-top:8px}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}nav{min-height:64px}.navlinks{display:none}.brand{font-size:13px}.brandmark{width:36px;height:36px}.hero{min-height:390px;background-position:58% center}.hero-copy{padding:55px 0}.hero p{font-size:16px}section{padding:42px 0}.cards,.menu-grid{grid-template-columns:1fr}.card{padding:20px}.menu-tools{display:grid;grid-template-columns:1fr}.menu-tools input,.menu-tools select{min-width:0}.order-box{padding:17px}.totals{justify-content:space-between;gap:10px}.foot{flex-direction:column;gap:12px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><div class="logo"><svg width="39" height="32" viewBox="0 0 64 48" aria-hidden="true"><path fill="#111d43" d="M5 40 22 8q3-5 9 0l28 32H44L31 24 20 40z"/><path fill="#4d86f7" d="M25 40V27q0-5 6-5t6 5v13z"/></svg><span>MOUNTAIN TRAIL<small>MANALI · HIMACHAL PRADESH</small></span></div><a class="btn" href="#enquiry">ENQUIRE NOW</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Your Himalayan stay begins here</div><h1>A safe pause in a traveller’s journey.</h1><p>Tell us your travel dates and stay preferences. Our team will check availability and contact you directly.</p><a class="btn" href="#enquiry">CHECK ROOM AVAILABILITY</a></div></div></section>
-<section id="guest-gallery" style="background:#f2f5ff;padding:54px 0"><div class="wrap"><div class="intro"><div class="kicker">Explore & share</div><h2>Mountain Trail Manali Photo Gallery</h2><p>View our hotel, rooms and Himalayan surroundings. Guests who have stayed with us can also share their memories.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:760px;margin:auto"><div style="background:#fff;border:1px solid #cbd8f0;border-radius:12px;padding:24px;text-align:center"><h3 style="color:#111d43">View Hotel Photos</h3><p style="color:#66736c;font-size:14px">Browse our photo collection before planning your stay.</p><a class="btn" href="https://photos.app.goo.gl/Vgq49oNYdDkSnh1Z7" target="_blank" rel="noopener">OPEN PHOTO GALLERY</a></div><div style="background:#fff;border:1px solid #cbd8f0;border-radius:12px;padding:24px;text-align:center"><h3 style="color:#111d43">Add Your Manali Memories</h3><p style="color:#66736c;font-size:14px">Stayed with us? Share your favourite photos in our guest album.</p><a class="btn" href="https://photos.app.goo.gl/Vgq49oNYdDkSnh1Z7" target="_blank" rel="noopener">ADD YOUR PHOTOS</a><p style="color:#66736c;font-size:11px;margin-top:12px">Photo contributions work when album collaboration is enabled in Google Photos.</p></div></div></div></section><main id="enquiry"><div class="wrap"><div class="intro"><div class="kicker">Direct guest enquiry</div><h2>Plan your stay at Mountain Trail Manali</h2><p>Share a few details. Your enquiry will be saved to our booking sheet and sent to our team on WhatsApp.</p></div>
-<form class="panel" id="guestForm">
-<div class="grid">
-<div class="field"><label for="name">Guest name *</label><input id="name" name="name" required maxlength="100" placeholder="Your full name"></div>
-<div class="field"><label for="mobile">Guest mobile number *</label><input id="mobile" name="mobile" required maxlength="20" inputmode="tel" placeholder="Your contact number"></div>
-<div class="field"><label for="checkin">Check-in date *</label><input id="checkin" name="checkin" type="date" required></div>
-<div class="field"><label for="checkout">Check-out date *</label><input id="checkout" name="checkout" type="date" required></div>
-<div class="field"><label for="adults">Adults</label><select id="adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
-<div class="field"><label for="children">Children</label><select id="children" name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
-<div class="field"><label for="room">Room preference</label><select id="room" name="room"><option>Deluxe Room</option><option>Super Deluxe Forest View</option><option>Super Deluxe Mountain View</option><option>Family Cottage</option><option>Suite Room with View</option><option>Jacuzzi Suite with Mountain View</option><option>Not sure - please suggest</option></select></div>
-<div class="field"><label for="meal">Meal plan</label><select id="meal" name="meal"><option>Not decided</option><option>EP - Room only</option><option>CP - Breakfast</option><option>MAP - Breakfast & Dinner</option><option>AP - All meals</option></select></div>
-<div class="field full"><label for="message">Additional request (optional)</label><textarea id="message" name="message" maxlength="500" placeholder="Arrival time, special request, or anything we should know"></textarea></div>
-<!-- Honeypot field: leave blank -->
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="full"><button class="btn" id="submitBtn" type="submit" style="width:100%">SUBMIT ENQUIRY & OPEN WHATSAPP</button><p class="help">Submitting sends your enquiry to the hotel’s booking sheet. WhatsApp opens so you can message our team. This is an enquiry, not a confirmed reservation.</p><div id="status" class="status" role="status"></div></div>
-</div></form></div></main>
-<footer><div class="wrap foot"><div><strong>MOUNTAIN TRAIL MANALI</strong><br>Hadimba Temple Road, Siyal, Manali, Himachal Pradesh</div><div>Booking WhatsApp: <a style="color:#fff" href="https://wa.me/919816003738">+91 98160 03738</a><br>Guest support for confirmed bookings</div><div>© <span id="year"></span> Mountain Trail Manali</div></div></footer>
+<header><div class="wrap"><nav>
+<a class="brand" href="#top" style="text-decoration:none"><span class="brandmark" aria-hidden="true">M</span><span>MOUNTAIN TRAIL MANALI<small>HIMACHAL PRADESH · A HIMALAYAN STAY</small></span></a>
+<div class="navlinks"><a href="#gallery">PHOTOS</a><a href="#food-menu">FOOD MENU</a><a href="#contact">CONTACT</a></div>
+<a class="btn dark" href="#food-menu">VIEW MENU</a>
+</nav></div></header>
+<div id="top" class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">A warm welcome in the Himalayas</div><h1>Your mountain stay,<br>made memorable.</h1><p>Discover the comfort, flavours and mountain moments waiting for you at Mountain Trail Manali.</p><div class="hero-actions"><a class="btn" href="#food-menu">EXPLORE FOOD MENU</a><a class="btn dark" href="#gallery">VIEW HOTEL PHOTOS</a></div></div></div></div>
+<section id="gallery" class="gallery"><div class="wrap"><div class="intro"><div class="kicker">A glimpse of your stay</div><h2>Explore Mountain Trail Manali</h2><p>Browse our hotel photographs and share your favourite memories from your visit.</p></div><div class="cards">
+<div class="card"><h3>Hotel Photo Gallery</h3><p>View the Mountain Trail Manali photo collection.</p><a class="btn dark" href="https://photos.app.goo.gl/Vgq49oNYdDkSnh1Z7" target="_blank" rel="noopener">VIEW PHOTOS</a></div>
+<div class="card"><h3>Share Your Memories</h3><p>Guests can add photographs when sharing is enabled for the Google Photos album.</p><a class="btn outline" href="https://photos.app.goo.gl/Vgq49oNYdDkSnh1Z7" target="_blank" rel="noopener">OPEN GUEST ALBUM</a></div>
+</div></div></section>
+<section id="food-menu" class="menu-section"><div class="wrap"><div class="intro"><div class="kicker">Freshly prepared at the hotel</div><h2>Mountain Trail Food Menu</h2><p>Choose your favourites, set quantities and send your selection to our team.</p></div>
+<div class="menu-tools"><input id="menuSearch" type="search" placeholder="Search food or drink…"><select id="menuCategory"><option value="all">All categories</option></select></div>
+<div id="menuGrid" class="menu-grid"></div>
+<div class="order-box"><div class="order-top"><h3>Your Selected Items</h3><button class="btn" type="button" id="clearOrder">CLEAR SELECTION</button></div><div id="orderList" class="order-list"></div><div class="totals"><span>Subtotal: <b id="subtotal">₹0</b></span><span>GST (5%): <b id="gst">₹0</b></span><span>Total: <b id="grandTotal">₹0</b></span></div><div style="margin-top:16px"><button class="btn" id="sendOrder" type="button" style="width:100%">SEND ORDER ON WHATSAPP</button></div></div>
+<p class="note">Please place food orders at least 30 minutes in advance. Trout fish, mutton and shakshuka are available on demand, subject to availability. Prices are as per the supplied Food Menu 2026; 5% GST extra.</p>
+</div></section>
+<section id="contact" class="contact"><div class="wrap"><div class="intro"><div class="kicker">We're happy to help</div><h2>Contact Mountain Trail Manali</h2><p>For room reservations, food orders and guest assistance.</p></div><div class="contact-panel"><h3>Reservations & Guest Support</h3><div class="contact-actions"><a class="btn dark" href="tel:+918091458091">Call 8091458091</a><a class="btn" href="https://wa.me/918091458091" target="_blank" rel="noopener">WhatsApp 8091458091</a><a class="btn outline" href="tel:+919391193555">Call 9391193555</a></div><p style="font-size:13px;color:var(--muted);margin:18px 0 0">Mountain Trail Manali · Manali, Himachal Pradesh</p></div></div></section>
+<footer><div class="wrap foot"><div><strong>MOUNTAIN TRAIL MANALI</strong><br>Manali, Himachal Pradesh<br>Reservations: 8091458091 · 9391193555</div><div><strong>Marketing & Promotion Partner</strong><div class="partner">Sree Dhatri · Promoting meaningful journeys and Himalayan experiences.</div></div><div>© <span id="year"></span> Mountain Trail Manali</div></div></footer>
 <script>
-/* SETUP: Paste your deployed Google Apps Script Web App URL between the quotes below. */
-const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxMP0e4RvRq4j8REWxL4-pR9FiMIQqLlcebPNe2Avq20YLQNco1CEZMyLY5QSQdSDcl/exec";
-const HOTEL_WHATSAPP = "919816003738";
-const form=document.getElementById('guestForm'), statusBox=document.getElementById('status'), submitBtn=document.getElementById('submitBtn');
-document.getElementById('year').textContent=new Date().getFullYear();
-const today=new Date(); const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-document.getElementById('checkin').min=localToday; document.getElementById('checkout').min=localToday;
-document.getElementById('checkin').addEventListener('change',e=>{document.getElementById('checkout').min=e.target.value;});
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const data={name:v('name'),mobile:v('mobile'),checkin:v('checkin'),checkout:v('checkout'),adults:v('adults'),children:v('children'),room:v('room'),meal:v('meal'),message:v('message'),website:v('website'),source:'Mountain Trail Manali Website'};
- if(!data.name||!data.mobile||!data.checkin||!data.checkout){show('Please complete all required fields.','err');return;}
- if(new Date(data.checkout)<=new Date(data.checkin)){show('Check-out date must be after check-in date.','err');return;}
- if(data.website){return;}
- const msg=`Hello Mountain Trail Manali, I have submitted a room enquiry.%0AName: ${encodeURIComponent(data.name)}%0AMobile: ${encodeURIComponent(data.mobile)}%0ACheck-in: ${data.checkin}%0ACheck-out: ${data.checkout}%0AGuests: ${data.adults} adults, ${data.children} children%0ARoom: ${encodeURIComponent(data.room)}%0AMeal plan: ${encodeURIComponent(data.meal)}%0ARequest: ${encodeURIComponent(data.message)}`;
- const waUrl=`https://wa.me/${HOTEL_WHATSAPP}?text=${msg}`;
- submitBtn.disabled=true;submitBtn.textContent='SAVING ENQUIRY…';
- try{
-   if(GOOGLE_SHEETS_WEB_APP_URL.startsWith('https://script.google.com/')){
-     await fetch(GOOGLE_SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-     show('Enquiry sent for saving. WhatsApp is opening now. If it does not open, tap the WhatsApp link in the footer.','ok');
-   }else{
-     show('WhatsApp is opening. Google Sheets backup is not connected yet — complete the setup in README.txt to enable automatic backup.','err');
-   }
-   window.open(waUrl,'_blank','noopener');
-   form.reset();
- }catch(err){
-   show('Could not send the online backup. Please contact us on WhatsApp directly.','err');
-   window.open(waUrl,'_blank','noopener');
- }finally{submitBtn.disabled=false;submitBtn.textContent='SUBMIT ENQUIRY & OPEN WHATSAPP';}
-});
-function show(message,type){statusBox.textContent=message;statusBox.className='status show '+type;}
+const HOTEL_WHATSAPP='918091458091';
+const menu=[
+['Beverages',[['Tea',40],['Black Tea',40],['Lemon Tea',50],['Masala Tea',50],['Mint Tea',60],['Black Coffee',100],['Coffee',125],['Cold Coffee',140],['Ginger Lemon Honey',150],['Hot Milk',90],['Bournvita Milk',110],['Hot Chocolate',120],['Banana Shake',140],['Chocolate Milk Shake',150],['Mango Shake',160],['Sweet Lassi / Buttermilk',100]]],
+['Drinks / Juice',[['Mineral Water',30],['Soda',80],['Lemon Soda (Sweet/Salted)',100],['Pepsi / Coke / Limca',100],['Apple Juice',100],['Mix Fruit Juice',100]]],
+['Breakfast',[['Plain Toast (4 pcs)',60],['Butter Toast (4 pcs)',120],['Jam Toast (4 pcs)',120],['Honey Toast (4 pcs)',150],['Cheese Toast',140],['Cheese Tomato Toast',160],['Veg Sandwich (4 pcs)',150],['Egg Sandwich (2 pcs)',160],['Egg Toast (4 pcs)',140],['Cheese Sandwich Grilled',180],['Plain Parantha',60],['Aloo / Masala Parantha',80],['Paneer Parantha',110],['Egg Parantha',110],['Gobhi Parantha',90],['Milk Corn Flakes',120],['Boiled Egg (2 pcs)',90],['Half Fried Egg (2 pcs)',120],['Plain Omelette',100],['Masala Omelette',110],['Bread Omelette',120],['Muesli with Milk',200],['Poha',180],['Cheese Omelette',160]]],
+['Snacks',[['Veg Pakora',240],['Finger Chips',220],['Paneer Pakora',280],['Chicken Pakora',580],['Veg Momo (8 pcs)',180],['Peanut Masala',120],['Plain Papad (2 pcs)',40],['Masala Papad (2 pcs)',100],['Chilly Potato',280],['Chilly Paneer',300],['Chilly Mushroom',300],['Veg Manchurian',320],['Maggi Plain',60],['Masala Maggi',100],['Cheese Maggi',150],['Egg Maggi',150],['Veg Chowmein',280],['Chicken Chowmein',350],['Crispy Corn',220],['Red Sauce Pasta',380],['White Sauce Pasta',400],['Veg Pasta',400],['Chicken Pasta',500],['Chilly Chicken',580],['Lemon Chicken',600]]],
+['Soups',[['Veg Soup',150],['Tomato Soup',140],['Veg Sweet Corn Soup',180],['Veg Hot & Sour Soup',180],['Chicken Soup',220],['Chicken Hot & Sour Soup',240],['Mushroom Soup',190]]],
+['Rice',[['Plain Basmati Rice',140],['Zeera Rice',180],['Veg Fried Rice',260],['Chicken Fried Rice',350],['Egg Fried Rice',300],['Veg Pulao',280],['Veg Biryani',300],['Chicken Biryani',380],['Khichdi',250]]],
+['Breads',[['Plain Roti',25],['Butter Roti',30]]],
+['Accompaniments',[['Green Salad',120],['Onion Salad',80],['Curd',80],['Plain Raita',120],['Veg Raita',150],['Boondi Raita',140]]],
+['Veg Dishes',[['Yellow Dal',230],['Dal Tadka',250],['Dal Makhani',280],['Rajma',280],['Zeera Aloo',170],['Aloo Matter',220],['Aloo Gobhi',220],['Dum Aloo',280],['Paneer Butter Masala',280],['Shahi Paneer',280],['Kadai Paneer',280],['Palak Paneer',300],['Paneer Bhurji',240],['Mix Vegetable',240],['Malai Kofta',280],['Veg Manchurian',300]]],
+['Non-Veg Dishes',[['Egg Curry (2 pcs)',280],['Chicken Curry Full',580],['Chicken Curry Half',390],['Butter Chicken Full',600],['Butter Chicken Half',400],['Rada Chicken Full',580],['Rada Chicken Half',390],['Kadai Chicken Full',580],['Kadai Chicken Half',390]]]
+];
+const selected=new Map();const grid=document.getElementById('menuGrid'),cat=document.getElementById('menuCategory'),search=document.getElementById('menuSearch');
+menu.forEach(([name])=>{const o=document.createElement('option');o.value=name;o.textContent=name;cat.appendChild(o)});
+function render(){grid.innerHTML='';const term=search.value.toLowerCase(),chosen=cat.value;menu.forEach(([name,items])=>{if(chosen!=='all'&&chosen!==name)return;const filtered=items.filter(([n])=>n.toLowerCase().includes(term));if(!filtered.length)return;const box=document.createElement('div');box.className='menu-category';const head=document.createElement('div');head.className='cat-head';head.textContent=name;box.appendChild(head);filtered.forEach(([item,price])=>{const key=name+'|'+item,qty=selected.get(key)||0,row=document.createElement('div');row.className='menu-item';const left=document.createElement('div');left.innerHTML='<div class="item-name"></div><div class="qty"><button type="button" aria-label="Decrease">−</button><span>'+qty+'</span><button type="button" aria-label="Increase">+</button></div>';left.querySelector('.item-name').textContent=item;const controls=left.querySelectorAll('button');controls[0].onclick=()=>setQty(key,Math.max(0,(selected.get(key)||0)-1));controls[1].onclick=()=>setQty(key,(selected.get(key)||0)+1);const p=document.createElement('div');p.className='item-price';p.textContent='₹'+price;row.append(left,p);box.appendChild(row)});grid.appendChild(box)});renderOrder()}
+function setQty(key,q){if(q)selected.set(key,q);else selected.delete(key);render()}
+function renderOrder(){const list=document.getElementById('orderList');list.innerHTML='';let subtotal=0;selected.forEach((q,key)=>{const [category,item]=key.split('|'),price=menu.find(x=>x[0]===category)[1].find(x=>x[0]===item)[1];subtotal+=q*price;const line=document.createElement('div');line.textContent=item+' × '+q+' — ₹'+(q*price);list.appendChild(line)});const gst=Math.round(subtotal*.05);document.getElementById('subtotal').textContent='₹'+subtotal;document.getElementById('gst').textContent='₹'+gst;document.getElementById('grandTotal').textContent='₹'+(subtotal+gst)}
+search.addEventListener('input',render);cat.addEventListener('change',render);document.getElementById('clearOrder').onclick=()=>{selected.clear();render()};document.getElementById('sendOrder').onclick=()=>{if(!selected.size){alert('Please select at least one menu item.');return}let lines=[];let subtotal=0;selected.forEach((q,key)=>{const [c,item]=key.split('|'),price=menu.find(x=>x[0]===c)[1].find(x=>x[0]===item)[1];subtotal+=q*price;lines.push(item+' x '+q+' = Rs '+(q*price))});const gst=Math.round(subtotal*.05);const text='Hello Mountain Trail Manali, I would like to place this food order:%0A%0A'+encodeURIComponent(lines.join('\n'))+'%0A%0ASubtotal: Rs '+subtotal+'%0A5% GST: Rs '+gst+'%0ATotal: Rs '+(subtotal+gst)+'%0A%0APlease confirm the order and preparation time.';window.open('https://wa.me/'+HOTEL_WHATSAPP+'?text='+text,'_blank','noopener')};
+document.getElementById('year').textContent=new Date().getFullYear();render();
 </script>
 </body></html>
